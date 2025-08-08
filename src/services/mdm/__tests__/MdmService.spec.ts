@@ -21,7 +21,7 @@ vi.mock("@roo-code/cloud", () => ({
 		},
 	},
 	getClerkBaseUrl: vi.fn(),
-	PRODUCTION_CLERK_BASE_URL: "https://clerk.roocode.com",
+	PRODUCTION_CLERK_BASE_URL: "https://clerk.uegcode.com",
 }))
 
 vi.mock("vscode", () => ({
@@ -82,7 +82,7 @@ describe("MdmService", () => {
 		mockOs.platform.mockReturnValue("darwin")
 
 		// Setup default mock for getClerkBaseUrl to return development URL
-		mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.roocode.com")
+		mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.uegcode.com")
 
 		// Setup VSCode mocks
 		const mockConfig = {
@@ -94,7 +94,7 @@ describe("MdmService", () => {
 		// Reset mocks
 		vi.clearAllMocks()
 		// Re-setup the default after clearing
-		mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.roocode.com")
+		mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.uegcode.com")
 	})
 
 	afterEach(() => {
@@ -176,7 +176,7 @@ describe("MdmService", () => {
 		it("should use correct path for Windows in development", async () => {
 			mockOs.platform.mockReturnValue("win32")
 			process.env.PROGRAMDATA = "C:\\ProgramData"
-			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.roocode.com")
+			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.uegcode.com")
 
 			mockFs.existsSync.mockReturnValue(false)
 
@@ -198,7 +198,7 @@ describe("MdmService", () => {
 
 		it("should use correct path for macOS in development", async () => {
 			mockOs.platform.mockReturnValue("darwin")
-			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.roocode.com")
+			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.uegcode.com")
 
 			mockFs.existsSync.mockReturnValue(false)
 
@@ -220,7 +220,7 @@ describe("MdmService", () => {
 
 		it("should use correct path for Linux in development", async () => {
 			mockOs.platform.mockReturnValue("linux")
-			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.roocode.com")
+			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.uegcode.com")
 
 			mockFs.existsSync.mockReturnValue(false)
 
@@ -231,7 +231,7 @@ describe("MdmService", () => {
 
 		it("should default to dev config when NODE_ENV is not set", async () => {
 			mockOs.platform.mockReturnValue("darwin")
-			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.roocode.com")
+			mockGetClerkBaseUrl.mockReturnValue("https://dev.clerk.uegcode.com")
 
 			mockFs.existsSync.mockReturnValue(false)
 

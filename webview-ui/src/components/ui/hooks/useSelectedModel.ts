@@ -46,6 +46,10 @@ import {
 	mainlandZAiModels,
 	fireworksModels,
 	fireworksDefaultModelId,
+	siliconflowModels,
+	siliconflowDefaultModelId,
+	etosModels,
+	etosDefaultModelId,
 } from "@roo-code/types"
 
 import type { ModelRecord, RouterModels } from "@roo/api"
@@ -275,6 +279,16 @@ function getSelectedModel({
 		case "fireworks": {
 			const id = apiConfiguration.apiModelId ?? fireworksDefaultModelId
 			const info = fireworksModels[id as keyof typeof fireworksModels]
+			return { id, info }
+		}
+		case "siliconflow": {
+			const id = apiConfiguration.apiModelId ?? siliconflowDefaultModelId
+			const info = siliconflowModels[id as keyof typeof siliconflowModels]
+			return { id, info }
+		}
+		case "etos": {
+			const id = apiConfiguration.apiModelId ?? etosDefaultModelId
+			const info = etosModels[id as keyof typeof etosModels]
 			return { id, info }
 		}
 		// case "anthropic":

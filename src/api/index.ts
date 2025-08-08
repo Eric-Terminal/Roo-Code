@@ -35,6 +35,8 @@ import {
 	DoubaoHandler,
 	ZAiHandler,
 	FireworksHandler,
+	SiliconflowHandler,
+	EtosHandler,
 } from "./providers"
 
 export interface SingleCompletionHandler {
@@ -130,6 +132,10 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new ZAiHandler(options)
 		case "fireworks":
 			return new FireworksHandler(options)
+		case "siliconflow":
+			return new SiliconflowHandler(options)
+		case "etos":
+			return new EtosHandler(options)
 		default:
 			apiProvider satisfies "gemini-cli" | undefined
 			return new AnthropicHandler(options)

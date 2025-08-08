@@ -22,16 +22,16 @@ vi.mock("os", () => ({
 }))
 
 import {
-	getGlobalRooDirectory,
-	getProjectRooDirectoryForCwd,
+	getGlobalUegDirectory,
+	getProjectUegDirectoryForCwd,
 	directoryExists,
 	fileExists,
 	readFileIfExists,
-	getRooDirectoriesForCwd,
+	getUegDirectoriesForCwd,
 	loadConfiguration,
 } from "../index"
 
-describe("RooConfigService", () => {
+describe("UegConfigService", () => {
 	beforeEach(() => {
 		vi.clearAllMocks()
 		mockHomedir.mockReturnValue("/mock/home")
@@ -41,24 +41,24 @@ describe("RooConfigService", () => {
 		vi.restoreAllMocks()
 	})
 
-	describe("getGlobalRooDirectory", () => {
-		it("should return correct path for global .roo directory", () => {
-			const result = getGlobalRooDirectory()
-			expect(result).toBe(path.join("/mock/home", ".roo"))
+	describe("getGlobalUegDirectory", () => {
+		it("should return correct path for global .ueg directory", () => {
+			const result = getGlobalUegDirectory()
+			expect(result).toBe(path.join("/mock/home", ".ueg"))
 		})
 
 		it("should handle different home directories", () => {
 			mockHomedir.mockReturnValue("/different/home")
-			const result = getGlobalRooDirectory()
-			expect(result).toBe(path.join("/different/home", ".roo"))
+			const result = getGlobalUegDirectory()
+			expect(result).toBe(path.join("/different/home", ".ueg"))
 		})
 	})
 
-	describe("getProjectRooDirectoryForCwd", () => {
+	describe("getProjectUegDirectoryForCwd", () => {
 		it("should return correct path for given cwd", () => {
 			const cwd = "/custom/project/path"
-			const result = getProjectRooDirectoryForCwd(cwd)
-			expect(result).toBe(path.join(cwd, ".roo"))
+			const result = getProjectUegDirectoryForCwd(cwd)
+			expect(result).toBe(path.join(cwd, ".ueg"))
 		})
 	})
 
@@ -205,13 +205,13 @@ describe("RooConfigService", () => {
 		})
 	})
 
-	describe("getRooDirectoriesForCwd", () => {
+	describe("getUegDirectoriesForCwd", () => {
 		it("should return directories for given cwd", () => {
 			const cwd = "/custom/project/path"
 
-			const result = getRooDirectoriesForCwd(cwd)
+			const result = getUegDirectoriesForCwd(cwd)
 
-			expect(result).toEqual([path.join("/mock/home", ".roo"), path.join(cwd, ".roo")])
+			expect(result).toEqual([path.join("/mock/home", ".ueg"), path.join(cwd, ".ueg")])
 		})
 	})
 
@@ -240,7 +240,7 @@ describe("RooConfigService", () => {
 			expect(result).toEqual({
 				global: null,
 				project: "project content",
-				merged: "project content",
+				merged: "# Project-specific rules (override global):\n\nproject content",
 			})
 		})
 
@@ -294,8 +294,8 @@ describe("RooConfigService", () => {
 
 			await loadConfiguration("rules/rules.md", "/project/path")
 
-			expect(mockReadFile).toHaveBeenCalledWith(path.join("/mock/home", ".roo", "rules/rules.md"), "utf-8")
-			expect(mockReadFile).toHaveBeenCalledWith(path.join("/project/path", ".roo", "rules/rules.md"), "utf-8")
+			expect(mockReadFile).toHaveBeenCalledWith(path.join("/mock/home", ".ueg", "rules/rules.md"), "utf-8")
+			expect(mockReadFile).toHaveBeenCalledWith(path.join("/project/path", ".ueg", "rules/rules.md"), "utf-8")
 		})
 	})
 })

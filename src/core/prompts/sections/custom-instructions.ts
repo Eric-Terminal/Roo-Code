@@ -8,7 +8,10 @@ import { isLanguage } from "@roo-code/types"
 import type { SystemPromptSettings } from "../types"
 
 import { LANGUAGES } from "../../../shared/language"
-import { getRooDirectoriesForCwd, getGlobalRooDirectory } from "../../../services/roo-config"
+import {
+	getEtosDirectoriesForCwd as getRooDirectoriesForCwd,
+	getGlobalEtosDirectory as getGlobalRooDirectory,
+} from "../../../services/etos-config"
 
 /**
  * Safely read a file and return its trimmed content

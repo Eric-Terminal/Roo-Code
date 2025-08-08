@@ -38,6 +38,8 @@ export const providerNames = [
 	"sambanova",
 	"zai",
 	"fireworks",
+	"siliconflow",
+	"etos",
 ] as const
 
 export const providerNamesSchema = z.enum(providerNames)
@@ -268,6 +270,16 @@ const fireworksSchema = apiModelIdProviderModelSchema.extend({
 	fireworksApiKey: z.string().optional(),
 })
 
+const siliconflowSchema = apiModelIdProviderModelSchema.extend({
+	siliconflowBaseUrl: z.string().optional(),
+	siliconflowApiKey: z.string().optional(),
+})
+
+const etosSchema = apiModelIdProviderModelSchema.extend({
+	etosBaseUrl: z.string().optional(),
+	etosApiKey: z.string().optional(),
+})
+
 const defaultSchema = z.object({
 	apiProvider: z.undefined(),
 })
@@ -303,6 +315,8 @@ export const providerSettingsSchemaDiscriminated = z.discriminatedUnion("apiProv
 	sambaNovaSchema.merge(z.object({ apiProvider: z.literal("sambanova") })),
 	zaiSchema.merge(z.object({ apiProvider: z.literal("zai") })),
 	fireworksSchema.merge(z.object({ apiProvider: z.literal("fireworks") })),
+	siliconflowSchema.merge(z.object({ apiProvider: z.literal("siliconflow") })),
+	etosSchema.merge(z.object({ apiProvider: z.literal("etos") })),
 	defaultSchema,
 ])
 
@@ -338,6 +352,8 @@ export const providerSettingsSchema = z.object({
 	...sambaNovaSchema.shape,
 	...zaiSchema.shape,
 	...fireworksSchema.shape,
+	...siliconflowSchema.shape,
+	...etosSchema.shape,
 	...codebaseIndexProviderSchema.shape,
 })
 

@@ -158,6 +158,7 @@
 		"providers": {
 			"groqApiKey": "Groq API 密钥",
 			"getGroqApiKey": "获取 Groq API 密钥",
+			"etosBaseUrl": "Etos Base URL",
 			"claudeCode": {
 				"pathLabel": "Claude Code 路径",
 				"description": "Claude Code CLI 的可选路径。如果未设置，默认为 'claude'。",
@@ -167,8 +168,8 @@
 	},
 	"customModes": {
 		"errors": {
-			"yamlParseError": ".roomodes 文件第 {{line}} 行 YAML 格式无效。请检查：\n• 正确的缩进（使用空格，不要使用制表符）\n• 匹配的引号和括号\n• 有效的 YAML 语法",
-			"schemaValidationError": ".roomodes 中自定义模式格式无效：\n{{issues}}",
+			"yamlParseError": ".uegmodes 文件第 {{line}} 行 YAML 格式无效。请检查：\n• 正确的缩进（使用空格，不要使用制表符）\n• 匹配的引号和括号\n• 有效的 YAML 语法",
+			"schemaValidationError": ".uegmodes 中自定义模式格式无效：\n{{issues}}",
 			"invalidFormat": "自定义模式格式无效。请确保你的设置遵循正确的 YAML 格式。",
 			"updateFailed": "更新自定义模式失败：{{error}}",
 			"deleteFailed": "删除自定义模式失败：{{error}}",

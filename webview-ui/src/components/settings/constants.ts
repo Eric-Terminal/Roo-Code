@@ -18,6 +18,8 @@ import {
 	doubaoModels,
 	internationalZAiModels,
 	fireworksModels,
+	siliconflowModels,
+	etosModels,
 } from "@roo-code/types"
 
 export const MODELS_BY_PROVIDER: Partial<Record<ProviderName, Record<string, ModelInfo>>> = {
@@ -38,6 +40,8 @@ export const MODELS_BY_PROVIDER: Partial<Record<ProviderName, Record<string, Mod
 	sambanova: sambaNovaModels,
 	zai: internationalZAiModels,
 	fireworks: fireworksModels,
+	siliconflow: siliconflowModels,
+	etos: etosModels,
 }
 
 export const PROVIDERS = [
@@ -69,4 +73,6 @@ export const PROVIDERS = [
 	{ value: "sambanova", label: "SambaNova" },
 	{ value: "zai", label: "Z AI" },
 	{ value: "fireworks", label: "Fireworks AI" },
+	{ value: "siliconflow", label: "SiliconFlow" },
+	{ value: "etos", label: "ETOS" },
 ].sort((a, b) => a.label.localeCompare(b.label))
